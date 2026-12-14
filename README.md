@@ -1,13 +1,14 @@
 # Амиго — лендинг приюта
 
-Статический сайт: `index.html`, `styles.css`, `main.js`, картинки в `assets/`. Сборка не нужна.
+Статический сайт в папке `public/`: `index.html`, `styles.css`, `main.js`, картинки в `assets/`. Сборка не нужна, деплой через `npx wrangler deploy` (настройки в `wrangler.jsonc`).
 
-## Деплой на Cloudflare Pages
+## Деплой на Cloudflare
 
-1. Залить папку в репозиторий на GitHub.
-2. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → выбрать репозиторий.
-3. Framework preset: **None**, Build command: пусто, Build output directory: `/`.
-4. Deploy, потом в Custom domains подключить домен.
+1. Cloudflare → Workers & Pages → Create → Import a repository → `m1r4ss/amigo`.
+2. Build command: пусто. Deploy command: `npx wrangler deploy`.
+3. Deploy, потом в Settings → Domains & Routes подключить домен.
+
+Каждый пуш в `main` деплоится автоматически.
 
 ## Что заменить перед запуском
 
