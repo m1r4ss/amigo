@@ -13,6 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Onest:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <!-- Cloudflare Web Analytics: вставьте свой токен из Cloudflare → Analytics & Logs → Web Analytics и раскомментируйте
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ВАШ_ТОКЕН"}'></script>
+  -->
 </head>
 <body>
 
@@ -52,24 +55,28 @@
     <div class="hero__pic">
       <img class="hero__photo" src="assets/tabby.jpg" alt="Кошка Тигра из приюта" width="568" height="560">
       <img class="hero__sticker" src="assets/sticker-coffee.svg" alt="" aria-hidden="true">
-      <a class="hero__pill" href="#donate">Помочь</a>
+      <a class="hero__pill" href="#pets">Тигра ищет дом →</a>
+      <figure class="hero__people">
+        <img src="assets/office.jpg" alt="Волонтёры с собранным кормом" width="200" height="200">
+        <figcaption>Корм от коллег из офиса</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="about container" id="about">
-    <p>«Амиго» — общественный фонд и приют в Алматы. Мы забираем собак и кошек с улиц и из отлова, лечим их и ищем им семьи. Не просим жалеть, а показываем, чем всё закончилось.</p>
+    <p>«Амиго» — приют для собак и кошек в Алматы. Официально он работает как общественный фонд, то есть некоммерческая организация. Мы забираем животных с улиц и из отлова, лечим, стерилизуем и ищем им семьи, а здесь показываем, на что ушла помощь.</p>
   </section>
 
   <section class="section container">
     <h2>Что уже получилось</h2>
     <div class="stats">
-      <div class="card card--pale pat-sparks-yellow"><span class="num">320+</span><p>животных нашли семью</p></div>
-      <div class="card card--sand pat-paws-light"><span class="num">60</span><p>собак и кошек сейчас живут в приюте</p></div>
-      <div class="card card--pale pat-food-yellow"><span class="num">140</span><p>операций и стерилизаций за 2026 год</p></div>
+      <div class="card card--pale shape shape--house"><span class="num">320+</span><p>животных нашли семью</p></div>
+      <div class="card card--sand shape shape--heart"><span class="num">60</span><p>собак и кошек сейчас живут в приюте</p></div>
+      <div class="card card--pale shape shape--bowl"><span class="num">140</span><p>операций и стерилизаций за 2026 год</p></div>
     </div>
   </section>
 
-  <section class="band band--pale pat-paws-yellow" id="help">
+  <section class="band band--pale band--houses" id="help">
     <div class="container">
       <h2>Как помочь</h2>
       <div class="help">
@@ -123,7 +130,7 @@
 
     <div class="donate__panel-wrap">
       <img class="donate__sticker" src="assets/sticker-thanks.svg" alt="" aria-hidden="true">
-      <div class="panel pat-food-light">
+      <div class="panel">
         <p class="panel__label">Вы оплачиваете</p>
         <p class="panel__what" id="payWhat">Мешок сухого корма</p>
         <p class="panel__sum"><span id="paySum">5 000</span> ₸</p>
@@ -135,12 +142,10 @@
 
         <div class="tab-pane" data-pane="kaspi">
           <div class="qr-row">
-            <!-- Замените на настоящий QR: assets/kaspi-qr.png -->
-            <div class="qr">Kaspi QR</div>
-            <p>Наведите камеру телефона на код или нажмите кнопку. Сумму введёте в приложении Kaspi.</p>
+            <img class="qr-dog" src="assets/qr-dog.svg" alt="Маскот держит Kaspi QR фонда «Амиго-4-Лапы»" width="186" height="216">
+            <p>Наведите камеру телефона на код или нажмите кнопку: откроется Kaspi, сумму введёте там.</p>
           </div>
-          <!-- Вставьте ссылку на оплату Kaspi -->
-          <a class="btn btn--yellow btn--block" href="#" id="kaspiLink">Оплатить в Kaspi</a>
+          <a class="btn btn--yellow btn--block" href="https://qr.kaspi.kz/1712910036792721265502774038257239402055" id="kaspiLink" target="_blank" rel="noopener">Оплатить в Kaspi</a>
         </div>
 
         <div class="tab-pane" data-pane="bank" hidden>
@@ -154,7 +159,14 @@
         </div>
 
         <label class="check"><input type="checkbox"> <span>Помогать каждый месяц: пришлём напоминание в WhatsApp</span></label>
-        <p class="panel__note">Деньги поступают на счёт ОФ «Амиго-4-Лапы»</p>
+        <div class="trust">
+          <p class="trust__title">Куда приходят деньги</p>
+          <ul>
+            <li>На официальный счёт общественного фонда «Амиго-4-Лапы», а не на личную карту</li>
+            <li>Со счёта фонда деньги можно тратить только на его цели: корм, лечение, стерилизацию</li>
+            <li>Проверить фонд можно в Kaspi: найдите «Амиго-4-Лапы» по названию</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -169,19 +181,22 @@
     </div>
     <div class="pets" id="petsTrack">
       <article class="pet">
-        <img src="assets/tabby.jpg" alt="Тигра" loading="lazy">
+        <!-- Замените ссылку на пост этого животного в Instagram -->
+        <a class="pet__photo" href="https://instagram.com/priut_amigo" target="_blank" rel="noopener"><img src="assets/tabby.jpg" alt="Тигра" loading="lazy"><span class="pet__ig">Пост в Instagram ↗</span></a>
         <h3>Тигра</h3>
         <p>Кошка, 1 год, спокойная и ласковая</p>
         <a class="link" href="https://wa.me/77017500984?text=Здравствуйте!%20Хочу%20познакомиться%20с%20Тигрой" target="_blank" rel="noopener">Познакомиться</a>
       </article>
       <article class="pet">
-        <img src="assets/panda.jpg" alt="Панда" loading="lazy">
+        <!-- Замените ссылку на пост этого животного в Instagram -->
+        <a class="pet__photo" href="https://instagram.com/priut_amigo" target="_blank" rel="noopener"><img src="assets/panda.jpg" alt="Панда" loading="lazy"><span class="pet__ig">Пост в Instagram ↗</span></a>
         <h3>Панда</h3>
         <p>Щенок, 3 месяца, вырастет средним</p>
         <a class="link" href="https://wa.me/77017500984?text=Здравствуйте!%20Хочу%20познакомиться%20с%20Пандой" target="_blank" rel="noopener">Познакомиться</a>
       </article>
       <article class="pet">
-        <img src="assets/frak.jpg" alt="Фрак" loading="lazy">
+        <!-- Замените ссылку на пост этого животного в Instagram -->
+        <a class="pet__photo" href="https://instagram.com/priut_amigo" target="_blank" rel="noopener"><img src="assets/frak.jpg" alt="Фрак" loading="lazy"><span class="pet__ig">Пост в Instagram ↗</span></a>
         <h3>Фрак</h3>
         <p>Котёнок, 2 месяца, игривый</p>
         <a class="link" href="https://wa.me/77017500984?text=Здравствуйте!%20Хочу%20познакомиться%20с%20Фраком" target="_blank" rel="noopener">Познакомиться</a>
@@ -193,7 +208,7 @@
     <h2>Привет из дома</h2>
     <div class="story-wrap">
       <img class="story__sticker" src="assets/sticker-great.svg" alt="" aria-hidden="true">
-      <div class="story pat-paws-yellow">
+      <div class="story shape shape--house">
         <div class="story__photos">
           <figure><div class="ph">Фото</div><figcaption>В приюте</figcaption></figure>
           <figure><div class="ph">Фото</div><figcaption>Дома</figcaption></figure>
@@ -227,7 +242,7 @@
         <h3>Сборы в компаниях</h3>
         <p>Коллеги собирают корм всем офисом, а мы приезжаем за ним</p>
       </article>
-      <article class="card card--sand pat-sparks-light partner-cta">
+      <article class="card card--sand partner-cta shape shape--heart">
         <img src="assets/box.svg" alt="" width="88" height="77">
         <div>
           <h3>Ваш магазин или офис</h3>
@@ -238,17 +253,21 @@
     <a class="btn btn--outline" href="https://wa.me/77017500984?text=Здравствуйте!%20Хотим%20поставить%20коробку%20для%20корма" target="_blank" rel="noopener">Поставить коробку у себя</a>
   </section>
 
-  <section class="band band--sand pat-sparks-light" id="faq">
+  <section class="band band--sand" id="faq">
     <div class="container faq">
       <h2>Частые вопросы</h2>
       <div class="faq__panel">
         <details open>
+          <summary>Что такое общественный фонд?</summary>
+          <p>Это некоммерческая организация в Казахстане, примерно как НКО в России. У фонда есть официальный счёт, и деньги с него можно тратить только на уставные цели, в нашем случае на животных.</p>
+        </details>
+        <details>
           <summary>Куда идут деньги?</summary>
           <p>На корм, лечение, прививки и стерилизацию. Раз в месяц публикуем короткий отчёт: сколько пришло и на что потратили.</p>
         </details>
         <details>
           <summary>Почему перевод через Kaspi?</summary>
-          <p>Это быстро и привычно: открыли камеру, отсканировали код, ввели сумму. Если у вас другой банк, во вкладке «Другой банк» есть реквизиты фонда.</p>
+          <p>Это быстро и привычно: открыли камеру, отсканировали код, ввели сумму. QR принадлежит фонду, деньги приходят на его официальный счёт. Если у вас другой банк, во вкладке «Другой банк» есть реквизиты.</p>
         </details>
         <details>
           <summary>Как взять питомца домой?</summary>
