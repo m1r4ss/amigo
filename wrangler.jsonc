@@ -1,8 +1,16 @@
 {
+  // Cloudflare Workers: раздаёт готовый сайт из папки out/.
+  // Перед выкладкой wrangler сам собирает сайт (build.command), поэтому в Cloudflare
+  // достаточно команды деплоя `npx wrangler deploy`, как и раньше.
   "name": "amigo",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  "build": {
+    "command": "[ -d node_modules/next ] || npm ci; npm run build"
+  },
   "assets": {
-    "directory": "./public"
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
   }
 }
