@@ -24,9 +24,9 @@ export function Pets() {
       <div className="pets" ref={track}>
         {pets.items.map((p) => (
           <article className="pet" key={p.name} data-reveal>
-            <a className="pet__photo" href={p.post} target="_blank" rel="noopener">
+            <a className="pet__photo" href={p.post} target="_blank" rel="noopener" aria-label={`${p.name}: пост в Instagram`}>
               <img src={p.photo} alt={p.name} loading="lazy" />
-              <span className="pet__ig">Пост в Instagram ↗</span>
+              <span className="pet__ig" aria-hidden="true">↗</span>
             </a>
             <h3>{p.name}</h3>
             <p>{p.text}</p>

@@ -148,7 +148,6 @@ p { margin: 0; }
 .pets { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 32px) / 3); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .pets::-webkit-scrollbar { display: none; }
 .pet { scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; }
-.pet img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0 var(--r) var(--r) var(--r); margin-bottom: 10px; }
 .pet h3 { font-size: 24px; }
 .pet p { color: var(--muted); font-size: 16px; margin-bottom: 6px; }
 
@@ -314,10 +313,6 @@ details p { margin-top: 16px; line-height: 1.5; }
 .trust li { font-size: 14px; line-height: 1.4; color: var(--text); }
 
 /* pets */
-.pet__photo { position: relative; display: block; margin-bottom: 10px; }
-.pet__photo img { margin-bottom: 0; transition: transform .2s ease; }
-.pet__photo:hover img { transform: scale(1.02); }
-.pet__ig { position: absolute; left: 16px; bottom: 16px; background: rgba(255, 255, 255, .92); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 700; text-decoration: none; }
 
 @media (max-width: 760px) {
   .hero__people { width: 130px; right: -6px; bottom: -28px; border-radius: 18px; }
@@ -469,6 +464,39 @@ main, .footer { overflow-x: clip; }
 .story__photos img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; display: block; }
 
 
+/* ---- карточки «Ищут дом»: фото обрезается рамкой, при наведении приближается внутри неё ---- */
+.pet__photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 0 56px 56px 56px; margin-bottom: 14px; isolation: isolate; background: var(--sand); }
+.pet__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pet__photo:hover img, .pet__photo:focus-visible img { scale: 1.06; }
+.pet__ig { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 22px; font-weight: 700; line-height: 1; transition: background-color .2s, rotate .3s var(--back); }
+.pet__photo:hover .pet__ig { background: var(--yel); rotate: 45deg; }
+.pet h3 { margin-top: 2px; }
+
+/* ---- адреса магазинов с «Корзиной добра» ---- */
+.places { margin: 4px 0 28px; align-items: center; }
+.chip--line { background: transparent; border: 1.5px solid var(--line); }
+.places .link { margin-left: 6px; white-space: nowrap; }
+
+/* ---- отчёт ---- */
+.report { display: grid; grid-template-columns: 5fr 6fr; gap: 16px; }
+.report__head { background: var(--pale); border-radius: 0 56px 56px 56px; padding: 40px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.report__label { font-weight: 700; font-size: 18px; color: var(--ink); }
+.report__nums { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; }
+.report__nums span { display: block; font-size: 16px; color: var(--text); margin-bottom: 4px; }
+.report__nums b { font-family: var(--head); font-weight: 800; font-size: clamp(28px, 2.6vw, 40px); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+.report__note { font-size: 15px; color: var(--text); margin-top: auto; }
+.report__list { list-style: none; margin: 0; padding: 12px 32px; background: var(--sand); border-radius: 40px; display: flex; flex-direction: column; justify-content: center; }
+.report__list li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+.report__list li:last-child { border-bottom: 0; }
+.report__list b { white-space: nowrap; color: var(--ink); }
+@media (max-width: 900px) {
+  .report { grid-template-columns: 1fr; }
+  .report__head { padding: 28px 24px; border-radius: 0 40px 40px 40px; }
+  .report__list { padding: 8px 20px; border-radius: 28px; }
+  .report__list li { font-size: 15px; padding: 12px 0; }
+  .pet__photo { border-radius: 0 40px 40px 40px; }
+}
+
 /* =====================================================================
    АНИМАЦИИ
    ===================================================================== */
@@ -495,7 +523,6 @@ main, .footer { overflow-x: clip; }
 .help__ill { transform-origin: 50% 90%; }
 .help__card:hover .help__ill { animation: wiggle .7s var(--ease); }
 .pet__photo img, .partner img { transition: scale .6s var(--ease); }
-.pet:hover .pet__photo img { scale: 1.05; }
 .amount { transition: transform .3s var(--back), background-color .15s, color .15s; }
 .panel__what, .panel__sum { animation: pop-in .4s var(--back); transform-origin: 0 60%; }
 .faq details[open] > p { animation: fade-down .3s var(--ease); }

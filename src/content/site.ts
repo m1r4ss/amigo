@@ -3,7 +3,7 @@
  */
 
 export const links = {
-  site: "https://amigo.m1r4s-kz.workers.dev",
+  site: "https://priut-amigo.kz",
   instagram: "https://instagram.com/priut_amigo",
   whatsapp: "https://wa.me/77017500984",
   kaspi: "https://qr.kaspi.kz/1712910036792721265502774038257239402055",
@@ -22,7 +22,7 @@ export const nav = [
   { href: "#about", label: "О приюте" },
   { href: "#help", label: "Как помочь" },
   { href: "#pets", label: "Ищут дом" },
-  { href: "#faq", label: "Отчёты" },
+  { href: "#reports", label: "Отчёты" },
 ];
 
 export const hero = {
@@ -115,6 +115,26 @@ export const story = {
   link: { href: links.instagram, label: "Больше историй в Instagram" },
 };
 
+/** Отчёт: цифры берём из отчётов приюта в Instagram */
+export const report = {
+  title: "Отчёты",
+  tag: "куда ушла помощь",
+  label: "Лечение Сильвы · июнь–июль 2026",
+  collected: { label: "Собрали", sum: "281 372 ₸" },
+  spent: { label: "Потратили", sum: "459 865 ₸" },
+  note: "Цифры из отчёта приюта в Instagram.",
+  link: { href: links.instagram, label: "Все отчёты в Instagram" },
+  items: [
+    { what: "Лекарства в первый день", sum: "89 800 ₸" },
+    { what: "Клиника «Свой доктор», аванс на лечение", sum: "100 000 ₸" },
+    { what: "Центр «Колибри», первый день", sum: "170 000 ₸" },
+    { what: "Анализ крови", sum: "7 500 ₸" },
+    { what: "«Аксон», 27 июня", sum: "9 865 ₸" },
+    { what: "«Колибри», долг и аванс, 4 июля", sum: "73 380 ₸" },
+    { what: "Лекарства, 4 июля", sum: "9 320 ₸" },
+  ],
+};
+
 export const box = {
   title: "Корзина добра",
   lead: "В зоомагазинах-партнёрах стоят коробки для корма. Всё, что вы положите, мы забираем в приют.",
@@ -124,6 +144,12 @@ export const box = {
     { photo: "/assets/korzina.jpg", alt: "Коробка «Корзина добра» в Zoomarket", title: "Zoomarket", text: "Коробки стоят в магазинах сети по Алматы" },
     { photo: "/assets/office.jpg", alt: "Сбор корма в офисе", title: "Сборы в компаниях", text: "Коллеги собирают корм всем офисом, а мы приезжаем за ним" },
   ],
+  /** адреса магазинов сети по данным 2ГИС; у приюта уточнить, в каких из них стоят коробки */
+  places: {
+    label: "Магазины Zoomarket.kz:",
+    items: ["Жамбыла, 131", "Алмагуль, 3а", "Сатпаева, 63", "Ауэзова, 32", "Толе би, 113", "Достык, 109"],
+    map: { href: "https://2gis.kz/almaty/search/ZooMarket.kz", label: "Открыть на карте 2ГИС" },
+  },
   cta: { title: "Ваш магазин или офис", text: "Привезём коробку и наклейку, корм заберём сами" },
   button: { label: "Поставить коробку у себя", hello: "Здравствуйте! Хотим поставить коробку для корма" },
 };
@@ -148,7 +174,7 @@ export const footer = {
       links: [
         { href: "#about", label: "О приюте" },
         { href: "#pets", label: "Ищут дом" },
-        { href: "#top", label: "Истории" },
+        { href: "#reports", label: "Отчёты" },
         { href: "#faq", label: "Вопросы и ответы" },
       ],
     },

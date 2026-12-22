@@ -17,8 +17,9 @@ export const metadata: Metadata = {
     title: meta.title,
     description: meta.ogDescription,
     url: "/",
-    images: ["/assets/tabby.jpg"],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: meta.title }],
   },
+  twitter: { card: "summary_large_image", title: meta.title, description: meta.ogDescription, images: ["/og.png"] },
 };
 
 export const viewport: Viewport = {

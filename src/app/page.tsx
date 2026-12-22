@@ -7,6 +7,7 @@ import { Help } from "@/components/Help";
 import { Donate } from "@/components/Donate";
 import { Pets } from "@/components/Pets";
 import { Story } from "@/components/Story";
+import { Report } from "@/components/Report";
 import { Box } from "@/components/Box";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
@@ -24,6 +25,7 @@ export default function Home() {
         <Donate />
         <Pets />
         <Story />
+        <Report />
         <Box />
         <Faq />
       </main>

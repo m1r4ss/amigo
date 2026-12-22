@@ -25,6 +25,11 @@ export function Box() {
           </div>
         </article>
       </div>
+      <div className="chips places" data-reveal>
+        <span className="chips__label">{box.places.label}</span>
+        {box.places.items.map((a) => <span className="chip chip--line" key={a}>{a}</span>)}
+        <a className="link" href={box.places.map.href} target="_blank" rel="noopener">{box.places.map.label} ↗</a>
+      </div>
       <a className="btn btn--outline" href={wa(box.button.hello)} target="_blank" rel="noopener">{box.button.label}</a>
     </section>
   );
